@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package fnaf;
+
+option java_package = "fnaf.proto";
+option java_outer_classname = "FnafProto";
+option java_multiple_files = true;
+
+// ============================================================
+//  Tipos comuns
+// ============================================================
+
+/** Relógio vetorial representado como mapa nome->valor */
+message RelogioVetorial {
+  map<string, int32> entradas = 1;
+}
+
+/** Mensagem genérica entre processos — carrega Lamport e vetorial */
+message Mensagem {
+  enum Tipo {
+    COMANDO   = 0;
+    STATUS    = 1;
+    REGISTRO  = 2;
+    REQ_MUTEX = 3;
+    REP_MUTEX = 4;
+  }
+  Tipo             tipo             = 1;
+  string           remetente        = 2;
+  string           conteudo         = 3;
+  int32            relogio_lamport  = 4;
+  RelogioVetorial  relogio_vetorial = 5;
+}
+
+// ============================================================
+//  Serviço: GerenciadorDeRecursos  (porta 3322)
+//  Responsável por REGISTRO e LOOKUP de endereços
+// ============================================================
+message RegistroRequest {
+  string           nome             = 1;  // "Central", "Freddy", …
+  string           endereco         = 2;  // "host:porta"
+  int32            relogio_lamport  = 3;
+  RelogioVetorial  relogio_vetorial = 4;
+}
+
+message RegistroResponse {
+  string confirmacao = 1;  // "OK"
+}
+
+message LookupRequest {
+  string remetente        = 1;
+  int32  relogio_lamport  = 2;
+  RelogioVetorial relogio_vetorial = 3;
+}
+
+message LookupResponse {
+  string endereco = 1;  // "host:porta" ou "" se não encontrado
+}
+
+service GerenciadorService {
+  rpc Registrar (RegistroRequest) returns (RegistroResponse);
+  rpc Lookup    (LookupRequest)   returns (LookupResponse);
+}
+
+// ============================================================
+//  Serviço: Central  (porta 8000)
+//  Recebe status dos animatrônicos e devolve comandos
+// ============================================================
+message StatusRequest {
+  string           nome             = 1;
+  string           info             = 2;
+  int32            relogio_lamport  = 3;
+  RelogioVetorial  relogio_vetorial = 4;
+}
+
+message ComandoResponse {
+  string           comando          = 1;  // "PROSSEGUIR", "GOTO:X", "RESTART"
+  int32            relogio_lamport  = 2;
+  RelogioVetorial  relogio_vetorial = 3;
+}
+
+service CentralService {
+  rpc EnviarStatus (StatusRequest) returns (ComandoResponse);
+}
+
+// ============================================================
+//  Serviço: AnimatronicService  (cada animatrônico expõe)
+//  Usado para P2P de exclusão mútua (Ricart-Agrawala)
+// ============================================================
+message MutexRequest {
+  string remetente       = 1;
+  int32  lamport_req     = 2;
+  RelogioVetorial relogio_vetorial = 3;
+}
+
+message MutexResponse {
+  string remetente      = 1;
+  int32  relogio_lamport = 2;
+  RelogioVetorial relogio_vetorial = 3;
+}
+
+service AnimatronicService {
+  // Outro animatrônico pede para entrar na seção crítica
+  rpc SolicitarMutex (MutexRequest) returns (MutexResponse);
+}
