@@ -77,6 +77,37 @@ public final class GerenciadorServiceGrpc {
     return getLookupMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<fnaf.proto.ListarAnimatronicosRequest,
+      fnaf.proto.ListarAnimatronicosResponse> getListarAnimatronicosMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListarAnimatronicos",
+      requestType = fnaf.proto.ListarAnimatronicosRequest.class,
+      responseType = fnaf.proto.ListarAnimatronicosResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<fnaf.proto.ListarAnimatronicosRequest,
+      fnaf.proto.ListarAnimatronicosResponse> getListarAnimatronicosMethod() {
+    io.grpc.MethodDescriptor<fnaf.proto.ListarAnimatronicosRequest, fnaf.proto.ListarAnimatronicosResponse> getListarAnimatronicosMethod;
+    if ((getListarAnimatronicosMethod = GerenciadorServiceGrpc.getListarAnimatronicosMethod) == null) {
+      synchronized (GerenciadorServiceGrpc.class) {
+        if ((getListarAnimatronicosMethod = GerenciadorServiceGrpc.getListarAnimatronicosMethod) == null) {
+          GerenciadorServiceGrpc.getListarAnimatronicosMethod = getListarAnimatronicosMethod =
+              io.grpc.MethodDescriptor.<fnaf.proto.ListarAnimatronicosRequest, fnaf.proto.ListarAnimatronicosResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListarAnimatronicos"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  fnaf.proto.ListarAnimatronicosRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  fnaf.proto.ListarAnimatronicosResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new GerenciadorServiceMethodDescriptorSupplier("ListarAnimatronicos"))
+              .build();
+        }
+      }
+    }
+    return getListarAnimatronicosMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -138,6 +169,13 @@ public final class GerenciadorServiceGrpc {
         io.grpc.stub.StreamObserver<fnaf.proto.LookupResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getLookupMethod(), responseObserver);
     }
+
+    /**
+     */
+    default void listarAnimatronicos(fnaf.proto.ListarAnimatronicosRequest request,
+        io.grpc.stub.StreamObserver<fnaf.proto.ListarAnimatronicosResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListarAnimatronicosMethod(), responseObserver);
+    }
   }
 
   /**
@@ -182,6 +220,14 @@ public final class GerenciadorServiceGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getLookupMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     */
+    public void listarAnimatronicos(fnaf.proto.ListarAnimatronicosRequest request,
+        io.grpc.stub.StreamObserver<fnaf.proto.ListarAnimatronicosResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListarAnimatronicosMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -212,6 +258,13 @@ public final class GerenciadorServiceGrpc {
     public fnaf.proto.LookupResponse lookup(fnaf.proto.LookupRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getLookupMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public fnaf.proto.ListarAnimatronicosResponse listarAnimatronicos(fnaf.proto.ListarAnimatronicosRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListarAnimatronicosMethod(), getCallOptions(), request);
     }
   }
 
@@ -246,10 +299,19 @@ public final class GerenciadorServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getLookupMethod(), getCallOptions()), request);
     }
+
+    /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<fnaf.proto.ListarAnimatronicosResponse> listarAnimatronicos(
+        fnaf.proto.ListarAnimatronicosRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListarAnimatronicosMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_REGISTRAR = 0;
   private static final int METHODID_LOOKUP = 1;
+  private static final int METHODID_LISTAR_ANIMATRONICOS = 2;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -275,6 +337,10 @@ public final class GerenciadorServiceGrpc {
         case METHODID_LOOKUP:
           serviceImpl.lookup((fnaf.proto.LookupRequest) request,
               (io.grpc.stub.StreamObserver<fnaf.proto.LookupResponse>) responseObserver);
+          break;
+        case METHODID_LISTAR_ANIMATRONICOS:
+          serviceImpl.listarAnimatronicos((fnaf.proto.ListarAnimatronicosRequest) request,
+              (io.grpc.stub.StreamObserver<fnaf.proto.ListarAnimatronicosResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -308,6 +374,13 @@ public final class GerenciadorServiceGrpc {
               fnaf.proto.LookupRequest,
               fnaf.proto.LookupResponse>(
                 service, METHODID_LOOKUP)))
+        .addMethod(
+          getListarAnimatronicosMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              fnaf.proto.ListarAnimatronicosRequest,
+              fnaf.proto.ListarAnimatronicosResponse>(
+                service, METHODID_LISTAR_ANIMATRONICOS)))
         .build();
   }
 
@@ -358,6 +431,7 @@ public final class GerenciadorServiceGrpc {
               .setSchemaDescriptor(new GerenciadorServiceFileDescriptorSupplier())
               .addMethod(getRegistrarMethod())
               .addMethod(getLookupMethod())
+              .addMethod(getListarAnimatronicosMethod())
               .build();
         }
       }

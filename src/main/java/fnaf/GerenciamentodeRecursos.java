@@ -20,13 +20,15 @@ import java.util.logging.Logger;
  *   - Sem deadlock de OOS/OIS: o contrato de serviço é declarado no .proto.
  *   - Thread-safety gerenciada pelo executor do Netty (sem synchronized manual no servidor).
  *   - Relógios de Lamport e Vetorial ainda são registrados no log para rastreabilidade.
+ *   - Novo RPC ListarAnimatronicos: permite que novos animatrônicos descubram peers
+ *     automaticamente, sem configuração manual de índices ou endereços.
  */
 public class GerenciamentodeRecursos {
 
     private static final int PORTA = 3322;
     private static final Logger log = Logger.getLogger(GerenciamentodeRecursos.class.getName());
 
-    /** Mapa nome → "host:porta" dos serviços registrados */
+    /** Mapa nome → "host:porta" de TODOS os serviços registrados (Central + animatrônicos) */
     private static final Map<String, String> servicos = new HashMap<>();
 
     public static void main(String[] args) throws IOException, InterruptedException {
@@ -52,8 +54,7 @@ public class GerenciamentodeRecursos {
     static class GerenciadorServiceImpl extends GerenciadorServiceGrpc.GerenciadorServiceImplBase {
 
         /**
-         * RPC REGISTRO — animatrônico ou Central informa seu endereço.
-         * Equivalente ao bloco "if (msg.getTipo() == REGISTRO)" da versão TCP.
+         * RPC REGISTRO — animatrônico ou Central informa seu nome e endereço.
          */
         @Override
         public void registrar(RegistroRequest req,
@@ -71,8 +72,7 @@ public class GerenciamentodeRecursos {
         }
 
         /**
-         * RPC LOOKUP — animatrônico pede o endereço da Central.
-         * Equivalente ao bloco "LOOKUP" da versão TCP.
+         * RPC LOOKUP — busca o endereço da Central pelo nome "Central".
          */
         @Override
         public void lookup(LookupRequest req,
@@ -85,6 +85,32 @@ public class GerenciamentodeRecursos {
                     + " → " + (endereco.isEmpty() ? "(não encontrado)" : endereco));
 
             obs.onNext(LookupResponse.newBuilder().setEndereco(endereco).build());
+            obs.onCompleted();
+        }
+
+        /**
+         * RPC LISTAR_ANIMATRONICOS — retorna todos os animatrônicos registrados.
+         * Usado pelo Animatronic.java para descoberta automática de peers,
+         * eliminando a necessidade de configuração manual de índices/endereços.
+         */
+        @Override
+        public void listarAnimatronicos(ListarAnimatronicosRequest req,
+                                        StreamObserver<ListarAnimatronicosResponse> obs) {
+            ListarAnimatronicosResponse.Builder builder = ListarAnimatronicosResponse.newBuilder();
+            synchronized (servicos) {
+                servicos.forEach((nome, endereco) -> {
+                    // Exclui a Central — só interessa aos animatrônicos os peers P2P
+                    if (!"Central".equals(nome)) {
+                        builder.addLista(
+                                AnimatronicInfo.newBuilder()
+                                        .setNome(nome)
+                                        .setEndereco(endereco)
+                                        .build());
+                    }
+                });
+            }
+            log.info("[Gerenciador] ListarAnimatronicos → " + builder.getListaCount() + " peers");
+            obs.onNext(builder.build());
             obs.onCompleted();
         }
     }

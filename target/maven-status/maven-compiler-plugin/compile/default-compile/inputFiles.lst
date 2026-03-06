@@ -4,9 +4,15 @@ C:\Users\athin\Downloads\fnaf-grpc\src\main\java\fnaf\GerenciamentodeRecursos.ja
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\grpc-java\fnaf\proto\AnimatronicServiceGrpc.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\grpc-java\fnaf\proto\CentralServiceGrpc.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\grpc-java\fnaf\proto\GerenciadorServiceGrpc.java
+C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\AnimatronicInfo.java
+C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\AnimatronicInfoOrBuilder.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\ComandoResponse.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\ComandoResponseOrBuilder.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\FnafProto.java
+C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\ListarAnimatronicosRequest.java
+C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\ListarAnimatronicosRequestOrBuilder.java
+C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\ListarAnimatronicosResponse.java
+C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\ListarAnimatronicosResponseOrBuilder.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\LookupRequest.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\LookupRequestOrBuilder.java
 C:\Users\athin\Downloads\fnaf-grpc\target\generated-sources\protobuf\java\fnaf\proto\LookupResponse.java

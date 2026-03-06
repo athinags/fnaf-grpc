@@ -56,9 +56,22 @@ message LookupResponse {
   string endereco = 1;  // "host:porta" ou "" se não encontrado
 }
 
+// Retorna todos os animatrônicos registrados (nome → "host:porta")
+message ListarAnimatronicosRequest {}
+
+message AnimatronicInfo {
+  string nome     = 1;
+  string endereco = 2;  // "host:porta"
+}
+
+message ListarAnimatronicosResponse {
+  repeated AnimatronicInfo lista = 1;
+}
+
 service GerenciadorService {
-  rpc Registrar (RegistroRequest) returns (RegistroResponse);
-  rpc Lookup    (LookupRequest)   returns (LookupResponse);
+  rpc Registrar           (RegistroRequest)             returns (RegistroResponse);
+  rpc Lookup              (LookupRequest)                returns (LookupResponse);
+  rpc ListarAnimatronicos (ListarAnimatronicosRequest)   returns (ListarAnimatronicosResponse);
 }
 
 // ============================================================

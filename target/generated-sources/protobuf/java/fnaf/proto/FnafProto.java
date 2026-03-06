@@ -51,6 +51,21 @@ public final class FnafProto {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_fnaf_LookupResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fnaf_ListarAnimatronicosRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_fnaf_ListarAnimatronicosRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fnaf_AnimatronicInfo_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_fnaf_AnimatronicInfo_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_fnaf_ListarAnimatronicosResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_fnaf_ListarAnimatronicosResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_fnaf_StatusRequest_descriptor;
   static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -96,26 +111,32 @@ public final class FnafProto {
       "\022\021\n\tremetente\030\001 \001(\t\022\027\n\017relogio_lamport\030\002" +
       " \001(\005\022/\n\020relogio_vetorial\030\003 \001(\0132\025.fnaf.Re" +
       "logioVetorial\"\"\n\016LookupResponse\022\020\n\010ender" +
-      "eco\030\001 \001(\t\"u\n\rStatusRequest\022\014\n\004nome\030\001 \001(\t" +
-      "\022\014\n\004info\030\002 \001(\t\022\027\n\017relogio_lamport\030\003 \001(\005\022" +
-      "/\n\020relogio_vetorial\030\004 \001(\0132\025.fnaf.Relogio" +
-      "Vetorial\"l\n\017ComandoResponse\022\017\n\007comando\030\001" +
-      " \001(\t\022\027\n\017relogio_lamport\030\002 \001(\005\022/\n\020relogio" +
-      "_vetorial\030\003 \001(\0132\025.fnaf.RelogioVetorial\"g" +
-      "\n\014MutexRequest\022\021\n\tremetente\030\001 \001(\t\022\023\n\013lam" +
-      "port_req\030\002 \001(\005\022/\n\020relogio_vetorial\030\003 \001(\013" +
-      "2\025.fnaf.RelogioVetorial\"l\n\rMutexResponse" +
-      "\022\021\n\tremetente\030\001 \001(\t\022\027\n\017relogio_lamport\030\002" +
+      "eco\030\001 \001(\t\"\034\n\032ListarAnimatronicosRequest\"" +
+      "1\n\017AnimatronicInfo\022\014\n\004nome\030\001 \001(\t\022\020\n\010ende" +
+      "reco\030\002 \001(\t\"C\n\033ListarAnimatronicosRespons" +
+      "e\022$\n\005lista\030\001 \003(\0132\025.fnaf.AnimatronicInfo\"" +
+      "u\n\rStatusRequest\022\014\n\004nome\030\001 \001(\t\022\014\n\004info\030\002" +
+      " \001(\t\022\027\n\017relogio_lamport\030\003 \001(\005\022/\n\020relogio" +
+      "_vetorial\030\004 \001(\0132\025.fnaf.RelogioVetorial\"l" +
+      "\n\017ComandoResponse\022\017\n\007comando\030\001 \001(\t\022\027\n\017re" +
+      "logio_lamport\030\002 \001(\005\022/\n\020relogio_vetorial\030" +
+      "\003 \001(\0132\025.fnaf.RelogioVetorial\"g\n\014MutexReq" +
+      "uest\022\021\n\tremetente\030\001 \001(\t\022\023\n\013lamport_req\030\002" +
       " \001(\005\022/\n\020relogio_vetorial\030\003 \001(\0132\025.fnaf.Re" +
-      "logioVetorial2\205\001\n\022GerenciadorService\022:\n\t" +
-      "Registrar\022\025.fnaf.RegistroRequest\032\026.fnaf." +
-      "RegistroResponse\0223\n\006Lookup\022\023.fnaf.Lookup" +
-      "Request\032\024.fnaf.LookupResponse2L\n\016Central" +
-      "Service\022:\n\014EnviarStatus\022\023.fnaf.StatusReq" +
-      "uest\032\025.fnaf.ComandoResponse2O\n\022Animatron" +
-      "icService\0229\n\016SolicitarMutex\022\022.fnaf.Mutex" +
-      "Request\032\023.fnaf.MutexResponseB\031\n\nfnaf.pro" +
-      "toB\tFnafProtoP\001b\006proto3"
+      "logioVetorial\"l\n\rMutexResponse\022\021\n\tremete" +
+      "nte\030\001 \001(\t\022\027\n\017relogio_lamport\030\002 \001(\005\022/\n\020re" +
+      "logio_vetorial\030\003 \001(\0132\025.fnaf.RelogioVetor" +
+      "ial2\341\001\n\022GerenciadorService\022:\n\tRegistrar\022" +
+      "\025.fnaf.RegistroRequest\032\026.fnaf.RegistroRe" +
+      "sponse\0223\n\006Lookup\022\023.fnaf.LookupRequest\032\024." +
+      "fnaf.LookupResponse\022Z\n\023ListarAnimatronic" +
+      "os\022 .fnaf.ListarAnimatronicosRequest\032!.f" +
+      "naf.ListarAnimatronicosResponse2L\n\016Centr" +
+      "alService\022:\n\014EnviarStatus\022\023.fnaf.StatusR" +
+      "equest\032\025.fnaf.ComandoResponse2O\n\022Animatr" +
+      "onicService\0229\n\016SolicitarMutex\022\022.fnaf.Mut" +
+      "exRequest\032\023.fnaf.MutexResponseB\031\n\nfnaf.p" +
+      "rotoB\tFnafProtoP\001b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -163,26 +184,44 @@ public final class FnafProto {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_fnaf_LookupResponse_descriptor,
         new java.lang.String[] { "Endereco", });
-    internal_static_fnaf_StatusRequest_descriptor =
+    internal_static_fnaf_ListarAnimatronicosRequest_descriptor =
       getDescriptor().getMessageTypes().get(6);
+    internal_static_fnaf_ListarAnimatronicosRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_fnaf_ListarAnimatronicosRequest_descriptor,
+        new java.lang.String[] { });
+    internal_static_fnaf_AnimatronicInfo_descriptor =
+      getDescriptor().getMessageTypes().get(7);
+    internal_static_fnaf_AnimatronicInfo_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_fnaf_AnimatronicInfo_descriptor,
+        new java.lang.String[] { "Nome", "Endereco", });
+    internal_static_fnaf_ListarAnimatronicosResponse_descriptor =
+      getDescriptor().getMessageTypes().get(8);
+    internal_static_fnaf_ListarAnimatronicosResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_fnaf_ListarAnimatronicosResponse_descriptor,
+        new java.lang.String[] { "Lista", });
+    internal_static_fnaf_StatusRequest_descriptor =
+      getDescriptor().getMessageTypes().get(9);
     internal_static_fnaf_StatusRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_fnaf_StatusRequest_descriptor,
         new java.lang.String[] { "Nome", "Info", "RelogioLamport", "RelogioVetorial", });
     internal_static_fnaf_ComandoResponse_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_fnaf_ComandoResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_fnaf_ComandoResponse_descriptor,
         new java.lang.String[] { "Comando", "RelogioLamport", "RelogioVetorial", });
     internal_static_fnaf_MutexRequest_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(11);
     internal_static_fnaf_MutexRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_fnaf_MutexRequest_descriptor,
         new java.lang.String[] { "Remetente", "LamportReq", "RelogioVetorial", });
     internal_static_fnaf_MutexResponse_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_fnaf_MutexResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_fnaf_MutexResponse_descriptor,
