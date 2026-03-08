@@ -29,6 +29,7 @@ fnaf\proto\RegistroResponse$Builder.class
 fnaf\Animatronic$AnimatronicServiceImpl.class
 fnaf\proto\ComandoResponseOrBuilder.class
 fnaf\proto\ListarAnimatronicosRequest$Builder.class
+fnaf\Animatronic$1.class
 fnaf\proto\ListarAnimatronicosResponseOrBuilder.class
 fnaf\proto\AnimatronicServiceGrpc$AnimatronicServiceFileDescriptorSupplier.class
 fnaf\proto\AnimatronicInfo$Builder.class
@@ -101,5 +102,6 @@ fnaf\proto\CentralServiceGrpc$3.class
 fnaf\Animatronic$EstadoMutex.class
 fnaf\proto\RegistroResponse$1.class
 fnaf\proto\GerenciadorServiceGrpc.class
+fnaf\Animatronic$TipoLog.class
 fnaf\proto\AnimatronicServiceGrpc$3.class
 fnaf\proto\AnimatronicServiceGrpc$AnimatronicServiceBaseDescriptorSupplier.class

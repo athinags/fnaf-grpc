@@ -78,7 +78,7 @@ public class Central {
     // =========================================================================
     public static void registrarNoGerenciador() {
         ManagedChannel canal = ManagedChannelBuilder
-                .forAddress("127.0.0.1", PORTA_GERENCIADOR)
+                .forAddress("192.168.0.5", PORTA_GERENCIADOR)
                 .usePlaintext()
                 .build();
         try {
@@ -96,7 +96,7 @@ public class Central {
 
             RegistroRequest req = RegistroRequest.newBuilder()
                     .setNome("Central")
-                    .setEndereco("127.0.0.1:" + PORTA_CENTRAL)
+                    .setEndereco("192.168.0.5:" + PORTA_CENTRAL)
                     .setRelogioLamport(l)
                     .setRelogioVetorial(toProtoVetorial(v))
                     .build();
