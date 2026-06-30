@@ -21,8 +21,6 @@
 - [6. Resultados e Testes](#6-resultados-e-testes)
 - [7. Instruções de Execução](#7-instruções-de-execução)
 - [8. Desafios e Aprendizados](#8-desafios-e-aprendizados)
-- [9. Conclusão](#9-conclusão)
-- [10. Melhorias Futuras](#10-melhorias-futuras)
 
 ---
 
@@ -556,55 +554,3 @@ Telegram ou GitHub (evitar zipar, pois o Windows extrai o JAR como pasta).
   toda a janela sem interferir no layout principal, simulando um problema no
   animatrônico.
 
----
-
-## 9. Conclusão
-
-O projeto FNAF: Command & Control cumpriu todos os objetivos propostos,
-construindo um sistema distribuído funcional que implementa os principais
-conceitos da disciplina de forma integrada e progressiva. Cada etapa
-adicionou uma camada de sofisticação sobre a anterior, tornando a evolução do
-sistema diretamente observável na documentação.
-
-A integração do gRPC na Etapa 5 foi a mudança mais transformadora: além de
-resolver problemas técnicos concretos, aproximou o projeto de padrões reais
-de mercado — empresas como Google, Netflix e Uber utilizam gRPC em produção
-pelos mesmos motivos que motivaram a adoção aqui: desempenho,
-interoperabilidade e contratos bem definidos.
-
-### Principais Aprendizados
-
-- A definição explícita de contratos (via `.proto`) é mais robusta do que
-  contratos implícitos em código, permitindo até testes em outros
-  dispositivos como celulares e tablets.
-- A implementação do algoritmo de Ricart-Agrawala exige muita atenção ao
-  tratamento de falhas e timeouts.
-- A antecâmara "Verificando Escritório" tornou o estado WANTED
-  geograficamente observável — antes o sistema mostrava o animatrônico no
-  Escritório quando ele ainda nem estava lá.
-- Os relógios vetoriais são ferramentas poderosas de diagnóstico — a
-  detecção de eventos simultâneos ajudou a entender o comportamento
-  assíncrono do sistema.
-- A descoberta dinâmica de serviços é essencial — hardcodar endereços é a
-  principal fonte de fragilidade.
-- Um middleware bem projetado como o gRPC abstrai bastante os problemas de
-  transporte, permitindo foco na lógica distribuída.
-
----
-
-## 10. Melhorias Futuras
-
-- **TLS/mTLS:** habilitar criptografia nos canais gRPC com `SslContextBuilder`
-  para ambientes de produção.
-- **Replicação do Gerenciador:** usar etcd ou Consul para eliminar o ponto
-  único de falha no serviço de nomes.
-- **Eleição de Líder:** implementar o algoritmo Bully ou Anel para eleger um
-  coordenador dinâmico em caso de falha da Central.
-- **Persistência de estado:** salvar o estado dos animatrônicos em banco de
-  dados para recuperação após reinicialização.
-- **Observabilidade:** integrar interceptors gRPC com Prometheus/Grafana para
-  monitorar latência e throughput das RPCs.
-- **gRPC Streaming:** usar server-streaming para que a Central empurre
-  comandos proativamente, sem esperar o próximo ciclo.
-- **Servidor gRPC no Android:** permitir que o app móvel receba REQs de mutex
-  de outros animatrônicos, participando bidirecionalmente do Ricart-Agrawala.
